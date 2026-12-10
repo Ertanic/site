@@ -90,6 +90,7 @@ export const expertise: Expertise[] = [
         technologies: [
             "REST API",
             "JSON",
+            "PowerShell",
             "Bash",
             "Ansible"
         ],
