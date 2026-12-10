@@ -4,7 +4,7 @@ import GlassCard from "../ui/GlassCard.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 import TechBadge from "../ui/TechBadge.astro";
 
-const icons = ["server", "layers", "network", "activity"];
+const icons = ["▤", "◈", "⌘", "◉", "▥", "◇", "⬡", "⌁", "⌖"];
 ---
 
 <section id="expertise" class="section">
@@ -18,16 +18,12 @@ const icons = ["server", "layers", "network", "activity"];
         {expertise.map((item, index) => (
             <GlassCard class="expertise-card">
                 <div class="card-top">
-                    <span class="number">0{index + 1}</span>
+                    <span class="number">
+                        {String(index + 1).padStart(2, "0")}
+                    </span>
 
-                    <span class="icon">
-                        {index === 0
-                            ? "▣"
-                            : index === 1
-                              ? "◈"
-                              : index === 2
-                                ? "⌘"
-                                : "◉"}
+                    <span class="icon" aria-hidden="true">
+                        {icons[index % icons.length]}
                     </span>
                 </div>
 
