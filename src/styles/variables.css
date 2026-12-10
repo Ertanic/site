@@ -1,0 +1,20 @@
+:root {
+    color-scheme: dark;
+
+    --color-background: #090b12;
+    --color-surface: rgba(255, 255, 255, 0.07);
+    --color-surface-hover: rgba(255, 255, 255, 0.12);
+
+    --color-border: rgba(255, 255, 255, 0.16);
+
+    --color-text: #f5f7ff;
+    --color-text-muted: #9da5ba;
+
+    --color-accent: #8b9cff;
+    --color-accent-secondary: #c18bff;
+
+    --glass-blur: 24px;
+    --glass-radius: 24px;
+
+    --content-width: 1200px;
+}

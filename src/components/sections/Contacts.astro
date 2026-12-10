@@ -1,0 +1,387 @@
+---
+import { profile } from "../../data/profile";
+import GlassCard from "../ui/GlassCard.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+---
+
+<section id="contacts" class="section">
+    <SectionHeading
+        eyebrow="05 / CONTACTS"
+        title="Давайте обсудим сотрудничество"
+        description="Открыт к новым профессиональным возможностям, интересным задачам и обмену опытом."
+    />
+
+    <div class="contact-grid">
+        <GlassCard class="contact-main">
+            <div class="contact-glow"></div>
+
+            <div class="contact-content">
+                <span class="contact-label">
+                    ЕСТЬ ИНТЕРЕСНЫЙ ПРОЕКТ?
+                </span>
+
+                <h3>
+                    Буду рад
+                    <span>пообщаться.</span>
+                </h3>
+
+                <p>
+                    Если вам нужен специалист для поддержки,
+                    настройки или развития IT-инфраструктуры —
+                    буду рад обсудить возможное сотрудничество.
+                </p>
+
+                <a
+                    href={`mailto:${profile.contacts.email}`}
+                    class="email-button"
+                >
+                    Написать мне
+                    <span>↗</span>
+                </a>
+            </div>
+
+            <div class="contact-decoration">
+                <div class="decoration-circle"></div>
+                <div class="decoration-circle inner"></div>
+                <span>SYSADMIN</span>
+            </div>
+        </GlassCard>
+
+        <div class="contact-side">
+            <GlassCard class="contact-info">
+                <span class="card-label">EMAIL</span>
+
+                <div class="contact-row">
+                    <div class="contact-icon">✉</div>
+
+                    <div class="contact-details">
+                        <span>Электронная почта</span>
+                        <a href={`mailto:${profile.contacts.email}`}>
+                            {profile.contacts.email}
+                        </a>
+                    </div>
+
+                    <a
+                        class="external-link"
+                        href={`mailto:${profile.contacts.email}`}
+                        aria-label="Написать на электронную почту"
+                    >
+                        ↗
+                    </a>
+                </div>
+            </GlassCard>
+
+            <GlassCard class="contact-info">
+                <span class="card-label">TELEGRAM</span>
+
+                <div class="contact-row">
+                    <div class="contact-icon">✈</div>
+
+                    <div class="contact-details">
+                        <span>Telegram</span>
+                        <a
+                            href={profile.contacts.telegram}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Написать сообщение
+                        </a>
+                    </div>
+
+                    <a
+                        class="external-link"
+                        href={profile.contacts.telegram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Открыть Telegram"
+                    >
+                        ↗
+                    </a>
+                </div>
+            </GlassCard>
+
+            <GlassCard class="contact-info">
+                <span class="card-label">GITHUB</span>
+
+                <div class="contact-row">
+                    <div class="contact-icon">⌘</div>
+
+                    <div class="contact-details">
+                        <span>GitHub</span>
+                        <a
+                            href={profile.contacts.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Мои проекты
+                        </a>
+                    </div>
+
+                    <a
+                        class="external-link"
+                        href={profile.contacts.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Открыть GitHub"
+                    >
+                        ↗
+                    </a>
+                </div>
+            </GlassCard>
+        </div>
+    </div>
+
+    <div class="availability">
+        <span class="status-dot"></span>
+        <span>{profile.availability}</span>
+        <span class="availability-divider"></span>
+        <span>{profile.location}</span>
+    </div>
+</section>
+
+<style>
+    .section {
+        padding: 100px 0 60px;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 20px;
+    }
+
+    :global(.contact-main) {
+        position: relative;
+        min-height: 420px;
+        padding: 42px;
+        isolation: isolate;
+    }
+
+    .contact-glow {
+        position: absolute;
+        z-index: -1;
+        width: 350px;
+        height: 350px;
+        right: -100px;
+        bottom: -150px;
+        border-radius: 50%;
+        background: #665bff;
+        filter: blur(110px);
+        opacity: 0.2;
+        pointer-events: none;
+    }
+
+    .contact-content {
+        position: relative;
+        z-index: 1;
+        max-width: 470px;
+    }
+
+    .contact-label,
+    .card-label {
+        color: var(--color-accent);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+    }
+
+    .contact-content h3 {
+        margin: 30px 0 18px;
+        font-size: clamp(36px, 5vw, 56px);
+        line-height: 1.1;
+        letter-spacing: -0.05em;
+    }
+
+    .contact-content h3 span {
+        display: block;
+        color: #9daaff;
+    }
+
+    .contact-content p {
+        max-width: 410px;
+        color: var(--color-text-muted);
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .email-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 25px;
+        padding: 15px 22px;
+
+        color: white;
+        background: rgba(139, 156, 255, 0.18);
+        border: 1px solid rgba(139, 156, 255, 0.35);
+        border-radius: 13px;
+
+        font-size: 14px;
+        transition: 180ms ease;
+    }
+
+    .email-button:hover {
+        background: rgba(139, 156, 255, 0.3);
+        transform: translateY(-3px);
+    }
+
+    .contact-decoration {
+        position: absolute;
+        right: 35px;
+        bottom: 30px;
+        width: 150px;
+        height: 150px;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        opacity: 0.45;
+    }
+
+    .decoration-circle {
+        position: absolute;
+        width: 130px;
+        height: 130px;
+        border: 1px solid rgba(160, 175, 255, 0.4);
+        border-radius: 50%;
+        box-shadow: 0 0 45px rgba(110, 120, 255, 0.12);
+    }
+
+    .decoration-circle.inner {
+        width: 85px;
+        height: 85px;
+        border-color: rgba(160, 175, 255, 0.65);
+    }
+
+    .contact-decoration span {
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        color: #c1caff;
+    }
+
+    .contact-side {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    :global(.contact-info) {
+        flex: 1;
+        min-height: 120px;
+        padding: 22px 24px;
+    }
+
+    .contact-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 16px;
+    }
+
+    .contact-icon {
+        flex-shrink: 0;
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.05);
+
+        color: var(--color-accent);
+        font-size: 19px;
+    }
+
+    .contact-details {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .contact-details span {
+        color: var(--color-text-muted);
+        font-size: 11px;
+    }
+
+    .contact-details a {
+        overflow-wrap: anywhere;
+        color: var(--color-text);
+        font-size: 13px;
+        transition: color 180ms ease;
+    }
+
+    .contact-details a:hover {
+        color: var(--color-accent);
+    }
+
+    .external-link {
+        color: var(--color-text-muted);
+        font-size: 18px;
+        transition: 180ms ease;
+    }
+
+    .external-link:hover {
+        color: var(--color-accent);
+        transform: translate(2px, -2px);
+    }
+
+    .availability {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 35px;
+
+        color: var(--color-text-muted);
+        font-size: 12px;
+    }
+
+    .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #65dba0;
+        box-shadow: 0 0 10px #65dba0;
+    }
+
+    .availability-divider {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: var(--color-text-muted);
+    }
+
+    @media (max-width: 800px) {
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+
+        :global(.contact-main) {
+            min-height: 380px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .section {
+            padding: 65px 0 40px;
+        }
+
+        :global(.contact-main) {
+            padding: 26px 22px;
+            min-height: 400px;
+        }
+
+        .contact-decoration {
+            right: 10px;
+            bottom: 10px;
+            transform: scale(0.7);
+            transform-origin: bottom right;
+        }
+
+        :global(.contact-info) {
+            padding: 20px;
+        }
+    }
+</style>

@@ -1,0 +1,212 @@
+---
+import { profile } from "../../data/profile";
+import GlassCard from "../ui/GlassCard.astro";
+import TechBadge from "../ui/TechBadge.astro";
+---
+
+<section class="hero" id="home">
+    <div class="hero-background">
+        <div class="glow glow-blue"></div>
+        <div class="glow glow-purple"></div>
+    </div>
+
+    <GlassCard class="hero-card">
+        <div class="hero-top">
+            <span class="eyebrow">IT INFRASTRUCTURE</span>
+
+            <span class="availability">
+                <span class="indicator"></span>
+                {profile.availability}
+            </span>
+        </div>
+
+        <div class="hero-content">
+            <span class="role">{profile.role}</span>
+
+            <h1>
+                {profile.headline}
+                <span>и системное администрирование.</span>
+            </h1>
+
+            <p>{profile.subtitle}</p>
+
+            <div class="hero-actions">
+                <a href="#contacts" class="primary-button">
+                    Связаться со мной
+                    <span>↗</span>
+                </a>
+
+                <a href="#expertise" class="secondary-button">
+                    Мои компетенции
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-technologies">
+            {["Linux", "Proxmox", "Networking", "Zabbix", "Docker"].map(
+                (name) => (
+                    <TechBadge name={name} />
+                ),
+            )}
+        </div>
+    </GlassCard>
+</section>
+
+<style>
+    .hero {
+        position: relative;
+        min-height: 760px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        overflow: hidden;
+    }
+
+    .hero-background {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    .glow {
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        filter: blur(130px);
+        opacity: 0.22;
+    }
+
+    .glow-blue {
+        background: #526eff;
+        top: 10%;
+        left: 10%;
+    }
+
+    .glow-purple {
+        background: #a45bff;
+        bottom: 0;
+        right: 10%;
+    }
+
+    :global(.hero-card) {
+        position: relative;
+        width: 100%;
+        padding: 48px;
+        z-index: 1;
+    }
+
+    .hero-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.15em;
+        color: var(--color-accent);
+    }
+
+    .availability {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--color-text-muted);
+        font-size: 12px;
+    }
+
+    .indicator {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #65dba0;
+        box-shadow: 0 0 12px #65dba0;
+    }
+
+    .hero-content {
+        margin: 100px 0 80px;
+    }
+
+    .role {
+        color: var(--color-text-muted);
+        font-size: 16px;
+    }
+
+    h1 {
+        max-width: 850px;
+        font-size: clamp(38px, 6vw, 72px);
+        letter-spacing: -0.055em;
+        line-height: 1.08;
+    }
+
+    h1 span {
+        display: block;
+        color: #9daaff;
+    }
+
+    .hero-content p {
+        max-width: 600px;
+        color: var(--color-text-muted);
+        font-size: 17px;
+        line-height: 1.7;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+    }
+
+    .primary-button,
+    .secondary-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 22px;
+        border-radius: 14px;
+        font-size: 14px;
+        transition: 180ms ease;
+    }
+
+    .primary-button {
+        background: rgba(135, 155, 255, 0.2);
+        border: 1px solid rgba(145, 165, 255, 0.35);
+    }
+
+    .secondary-button {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--color-border);
+    }
+
+    .primary-button:hover,
+    .secondary-button:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.13);
+    }
+
+    .hero-technologies {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+        .hero {
+            min-height: 680px;
+        }
+
+        :global(.hero-card) {
+            padding: 26px 22px;
+        }
+
+        .hero-content {
+            margin: 75px 0 55px;
+        }
+    }
+</style>

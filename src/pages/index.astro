@@ -1,0 +1,41 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+
+import Navigation from "../components/Navigation.astro";
+import Footer from "../components/Footer.astro";
+
+import Hero from "../components/sections/Hero.astro";
+import About from "../components/sections/About.astro";
+import Expertise from "../components/sections/Expertise.astro";
+import Contacts from "../components/sections/Contacts.astro";
+---
+
+<MainLayout
+	title="Системный администратор"
+	description="Профессиональная информация о системном администраторе, его компетенциях и технологиях."
+>
+	<main class="page-container">
+		<Navigation />
+
+		<Hero />
+		<About />
+		<Expertise />
+		<Contacts />
+
+		<Footer />
+	</main>
+</MainLayout>
+
+<style>
+	.page-container {
+		width: min(1200px, calc(100% - 64px));
+		margin: 0 auto;
+		padding-bottom: 30px;
+	}
+
+	@media (max-width: 600px) {
+		.page-container {
+			width: calc(100% - 32px);
+		}
+	}
+</style>

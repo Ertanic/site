@@ -1,0 +1,33 @@
+---
+import "../styles/variables.css";
+import "../styles/global.css";
+import "../styles/glass.css";
+import "../styles/animations.css";
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const {
+    title = "Системный администратор",
+    description = "Портфолио системного администратора"
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <meta name="theme-color" content="#090b12" />
+        <meta name="description" content={description} />
+
+        <title>{title}</title>
+    </head>
+
+    <body>
+        <slot />
+    </body>
+</html>

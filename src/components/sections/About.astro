@@ -1,0 +1,129 @@
+---
+import { profile } from "../../data/profile";
+import GlassCard from "../ui/GlassCard.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+---
+
+<section id="about" class="section">
+    <SectionHeading
+        eyebrow="01 / ABOUT ME"
+        title="Немного обо мне"
+        description="Мой подход к системному администрированию и IT-инфраструктуре."
+    />
+
+    <div class="about-grid">
+        <GlassCard class="about-card">
+            <div class="card-icon">
+                <span>01</span>
+            </div>
+
+            <h3>Кто я</h3>
+
+            <p>{profile.about}</p>
+
+            <div class="location">
+                <span>⌖</span>
+                {profile.location}
+            </div>
+        </GlassCard>
+
+        <GlassCard class="principles-card">
+            <div class="card-icon">
+                <span>02</span>
+            </div>
+
+            <h3>Мой подход</h3>
+
+            <ul>
+                <li>
+                    <span>01</span>
+                    Стабильность и надёжность систем
+                </li>
+                <li>
+                    <span>02</span>
+                    Безопасность инфраструктуры
+                </li>
+                <li>
+                    <span>03</span>
+                    Автоматизация рутинных задач
+                </li>
+                <li>
+                    <span>04</span>
+                    Мониторинг и профилактика проблем
+                </li>
+            </ul>
+        </GlassCard>
+    </div>
+</section>
+
+<style>
+    .section {
+        padding: 100px 0;
+    }
+
+    .about-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 20px;
+    }
+
+    :global(.about-card),
+    :global(.principles-card) {
+        padding: 32px;
+    }
+
+    .card-icon {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+
+        border-radius: 12px;
+        background: rgba(139, 156, 255, 0.12);
+        color: var(--color-accent);
+    }
+
+    h3 {
+        font-size: 22px;
+        margin: 24px 0 12px;
+    }
+
+    p {
+        color: var(--color-text-muted);
+        line-height: 1.8;
+    }
+
+    .location {
+        margin-top: 30px;
+        color: var(--color-text-muted);
+        font-size: 13px;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 24px 0 0;
+    }
+
+    li {
+        display: flex;
+        gap: 14px;
+        padding: 15px 0;
+        border-bottom: 1px solid var(--color-border);
+        font-size: 13px;
+    }
+
+    li span {
+        color: var(--color-accent);
+    }
+
+    @media (max-width: 700px) {
+        .about-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .section {
+            padding: 65px 0;
+        }
+    }
+</style>
