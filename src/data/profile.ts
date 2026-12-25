@@ -17,7 +17,7 @@ export const profile = {
     `,
 
     contacts: {
-        email: "hello@example.com",
+        email: "me@ertanic.space",
         telegram: "https://t.me/ertanic",
         github: "https://github.com/Ertanic",
     },
