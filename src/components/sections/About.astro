@@ -20,11 +20,6 @@ import SectionHeading from "../ui/SectionHeading.astro";
             <h3>Кто я</h3>
 
             <p>{profile.about}</p>
-
-            <div class="location">
-                <span>⌖</span>
-                {profile.location}
-            </div>
         </GlassCard>
 
         <GlassCard class="principles-card">
@@ -91,12 +86,6 @@ import SectionHeading from "../ui/SectionHeading.astro";
     p {
         color: var(--color-text-muted);
         line-height: 1.8;
-    }
-
-    .location {
-        margin-top: 30px;
-        color: var(--color-text-muted);
-        font-size: 13px;
     }
 
     ul {
