@@ -107,4 +107,13 @@ export const expertise: Expertise[] = [
             "Routing",
         ],
     },
+    {
+        title: "Резервное копирование",
+        description:
+            "Настройка и мониторинг резервного копирования информационных систем и рабочих мест.",
+        technologies: [
+            "Veeam",
+            "Acronis"
+        ],
+    },
 ];
