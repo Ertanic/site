@@ -8,7 +8,7 @@ export const profile = {
 
     location: "РФ",
 
-    availability: "Работаю",
+    availability: "Не работаю",
 
     about: `
         Занимаюсь администрированием IT-инфраструктуры,

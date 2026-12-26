@@ -132,7 +132,7 @@ import SectionHeading from "../ui/SectionHeading.astro";
     </div>
 
     <div class="availability">
-        <span class="status-dot"></span>
+        <span class="indicator"></span>
         <span>{profile.availability}</span>
         <span class="availability-divider"></span>
         <span>{profile.location}</span>
@@ -336,14 +336,6 @@ import SectionHeading from "../ui/SectionHeading.astro";
 
         color: var(--color-text-muted);
         font-size: 12px;
-    }
-
-    .status-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #65dba0;
-        box-shadow: 0 0 10px #65dba0;
     }
 
     .availability-divider {

@@ -53,6 +53,11 @@ import TechBadge from "../ui/TechBadge.astro";
 </section>
 
 <style>
+    :root {
+        --indicator-color-work: #65dba0;
+        --indicator-color-dont-work: #ff5252;
+    }
+
     .hero {
         position: relative;
         min-height: 100svh;
@@ -135,12 +140,12 @@ import TechBadge from "../ui/TechBadge.astro";
         font-size: 12px;
     }
 
-    .indicator {
+    :global(.indicator) {
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: #65dba0;
-        box-shadow: 0 0 12px #65dba0;
+        background: var(--indicator-color-dont-work);
+        box-shadow: 0 0 12px var(--indicator-color-dont-work);
     }
 
     .hero-content {
