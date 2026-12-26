@@ -48,6 +48,6 @@ jobs:
       - name: Deploy to server
         run: |
           ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
-            "rm -rf /var/opt/site"
+            "rm -rf /var/opt/site/*"
           
           scp -r dist/* ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/opt/site
