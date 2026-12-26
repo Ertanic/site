@@ -47,9 +47,7 @@ jobs:
       # Деплой статических файлов
       - name: Deploy to server
         run: |
-          ssh -i ~/.ssh/id_ed25519 \
-            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
             "rm -rf /var/opt/site/*"
           
-          scp -i ~/.ssh/id_ed25519 \ 
-            -r dist/* ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/opt/site
+          scp -r dist/* ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/opt/site
